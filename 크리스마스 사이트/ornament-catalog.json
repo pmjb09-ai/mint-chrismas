@@ -1,0 +1,37 @@
+[
+  {
+    "id": "static-899fce32abc6",
+    "name": "눈송이",
+    "image": "./assets/ornarments/%EB%88%88%EC%86%A1%EC%9D%B4.png"
+  },
+  {
+    "id": "static-1fadd928e15b",
+    "name": "산타모자",
+    "image": "./assets/ornarments/%EC%82%B0%ED%83%80%EB%AA%A8%EC%9E%90.png"
+  },
+  {
+    "id": "static-401257eb0308",
+    "name": "양말",
+    "image": "./assets/ornarments/%EC%96%91%EB%A7%90.png"
+  },
+  {
+    "id": "static-124e1618f7f0",
+    "name": "종 (2)",
+    "image": "./assets/ornarments/%EC%A2%85%20%282%29.png"
+  },
+  {
+    "id": "static-ce73279b0315",
+    "name": "종",
+    "image": "./assets/ornarments/%EC%A2%85.png"
+  },
+  {
+    "id": "static-6d9c1a60d56e",
+    "name": "지팡이",
+    "image": "./assets/ornarments/%EC%A7%80%ED%8C%A1%EC%9D%B4.png"
+  },
+  {
+    "id": "static-080cfab30acc",
+    "name": "트리 오너먼트",
+    "image": "./assets/ornarments/%ED%8A%B8%EB%A6%AC%20%EC%98%A4%EB%84%88%EB%A8%BC%ED%8A%B8.png"
+  }
+]
