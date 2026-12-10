@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092b29">
+  <title>공동 트리 · 민트의 크리스마스 트리</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./config.js" defer></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    const treePicture = document.querySelector(".tree-picture");
+    treePicture.classList.add("custom");
+    treePicture.style.backgroundImage = 'url("./assets/mint-tree.png")';
+
+    const status = document.getElementById("status");
+    const ornamentList = document.getElementById("ornaments");
+    const rows = [[50], [43, 57], [36, 50, 64], [32, 50, 68],
+                  [27, 50, 73], [23, 50, 77], [17, 50, 83], [31, 69]];
+    const heights = [12, 22, 31, 40, 49, 59, 68, 76];
+    const slots = rows.flatMap((row, index) =>
+      row.map(x => ({ x, y: heights[index] }))
+    );
+
+    status.textContent = "트리를 불러오고 있어요.";
+
+    try {
+      const response = await fetch(window.MINT_CONFIG.endpoint, {
+        method: "POST",
+        body: JSON.stringify({ action: "tree" })
+      });
+
+      if (!response.ok) throw new Error(`서버 응답 오류 (${response.status})`);
+
+      const result = await response.json();
+      if (!result.ok) throw new Error(result.error);
+
+      const letters = result.data.letters.filter(letter => letter.tree === 1);
+      ornamentList.replaceChildren();
+
+      for (const letter of letters) {
+        const slot = slots[letter.slot];
+        if (!slot) continue;
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "ornament";
+        button.style.left = `${slot.x}%`;
+        button.style.top = `${slot.y}%`;
+        button.setAttribute("aria-label", `${letter.recipient}에게 온 편지 열기`);
+
+        const picture = document.createElement("span");
+        picture.className = "token";
+
+        if (letter.ornament.image || letter.ornament.uploaded) {
+          const image = document.createElement("img");
+          MintOrnaments.show(image, letter.ornament);
+          image.alt = "";
+          picture.append(image);
+        } else {
+          picture.textContent = "🎁";
+        }
+
+        const name = document.createElement("small");
+        name.textContent = letter.recipient;
+        button.append(picture, name);
+
+        button.addEventListener("click", () => {
+  const popup = document.getElementById("letter");
+  const body = document.getElementById("letter-body");
+
+  const title = document.createElement("h2");
+  title.textContent = `${letter.recipient}에게`;
+
+  const notice = document.createElement("p");
+  notice.setAttribute("role", "status");
+  body.replaceChildren(title, notice);
+  popup.showModal();
+
+  if (!result.data.open) {
+    notice.textContent = "편지는 12월 25일 00:00부터 열 수 있어요.";
+    return;
+  }
+
+  async function readLetter(password = "") {
+    notice.textContent = "편지를 불러오고 있어요…";
+
+    try {
+      const response = await fetch(window.MINT_CONFIG.endpoint, {
+        method: "POST",
+        body: JSON.stringify({ action: "read", id: letter.id, password })
+      });
+
+      if (!response.ok) throw new Error(`서버 응답 오류 (${response.status})`);
+
+      const reply = await response.json();
+      if (!reply.ok) throw new Error(reply.error || "편지를 열 수 없어요.");
+      if (!notice.isConnected || !popup.open) return;
+
+      const message = document.createElement("p");
+      message.className = "message";
+      message.textContent = reply.data.message;
+
+      const sender = document.createElement("p");
+      sender.textContent = `보낸 사람 · ${reply.data.sender}`;
+      body.replaceChildren(title, message, sender);
+    } catch (error) {
+      notice.textContent = error.message;
+    }
+  }
+
+  if (letter.visibility !== "private") {
+    readLetter();
+    return;
+  }
+
+  const form = document.createElement("form");
+  const label = document.createElement("label");
+  label.textContent = "편지 비밀번호";
+
+  const input = document.createElement("input");
+  input.type = "password";
+  input.required = true;
+  input.maxLength = 128;
+  label.append(input);
+
+  const submit = document.createElement("button");
+  submit.type = "submit";
+  submit.textContent = "편지 열기";
+  form.append(label, submit);
+  body.insertBefore(form, notice);
+  input.focus();
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    submit.disabled = true;
+    await readLetter(input.value);
+    submit.disabled = false;
+  });
+});
+        ornamentList.append(button);
+      }
+
+      status.textContent = letters.length ? "" : "아직 달린 장식이 없어요.";
+    } catch (error) {
+      status.textContent = `트리를 불러오지 못했어요 · ${error.message}`;
+    }
+  });
+</script>
+<script src="./ornament-assets.js" defer></script>
+</head>
+<body data-page="tree">
+  <header class="top"><a class="brand" href="./index.html"><span aria-hidden="true">✦</span> MINT CHRISTMAS</a><div class="top-actions"><button class="icon" id="music" type="button" aria-label="배경음악 재생" aria-pressed="false">♫</button><a class="icon" href="./admin.html" aria-label="관리자 설정">⚙</a></div></header>
+  <main class="tree-page">
+    <p class="date" id="opening">12월 25일 00:00 편지 공개</p>
+    <h1>우리의 크리스마스 트리</h1>
+    <p class="intro">트리에 달린 장식을 누르면 편지를 확인할 수 있어요.</p>
+    <div class="tree-art" aria-label="공동 트리"><div class="tree-picture" aria-hidden="true"><b class="tree-star">✦</b><i class="bough"></i><i class="bough"></i><i class="bough"></i><i class="bough"></i><i class="bough"></i><i class="trunk"></i></div><div id="ornaments"></div></div>
+    <div class="pager"><button id="prev" type="button">이전</button><span id="tree-number"></span><button id="next" type="button">다음</button></div>
+    <p id="status" role="status"></p>
+    <a class="button primary" href="./write.html">편지 쓰기</a>
+  </main>
+  <dialog id="letter"><form method="dialog" class="dialog-close"><button aria-label="닫기">×</button></form><div id="letter-body"></div></dialog>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092b29">
+  <title>운영자 모드 · 민트의 크리스마스 트리</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./config.js" defer></script>
+  <script src="./admin.js" defer></script>
+  <script src="./ornament-assets.js" defer></script>
+</head>
+<body data-page="admin">
+  <header class="top"><a class="brand" href="./index.html"><span aria-hidden="true">✦</span> MINT CHRISTMAS</a><div class="top-actions"><button class="icon" id="music" type="button" aria-label="배경음악 재생" aria-pressed="false">♫</button><a class="icon" href="./admin.html" aria-label="관리자 설정">⚙</a></div></header>
+  <main class="sheet"><a class="back" href="./index.html">메인으로</a><h1>운영자 모드</h1>
+    <form id="admin-login"><label>관리자 비밀번호<input type="password" name="password" required autocomplete="current-password"></label><button class="button primary">로그인</button></form>
+    <section id="admin-panel" hidden><button id="logout" class="button secondary" type="button">로그아웃</button>
+      <nav aria-label="관리자 메뉴" style="display:flex;flex-wrap:wrap;gap:.75rem;margin:1.25rem 0">
+  <button class="button primary" type="button" data-admin-menu="ornament-section" aria-controls="ornament-section" aria-pressed="true">오너먼트 관리</button>
+  <button id="admin-ornament-menu" class="button secondary" type="button" data-admin-menu="ornament-list-section" aria-controls="ornament-list-section" aria-pressed="false">등록된 장식 목록</button>
+  <button class="button secondary" type="button" data-admin-menu="letter-section" aria-controls="letter-section" aria-pressed="false">편지 관리</button>
+</nav>
+<section id="ornament-section">
+<h2>오너먼트 등록</h2>
+<form id="ornament-upload-form">
+  <label>
+    장식 이름
+    <input type="text" name="name" maxlength="40" required>
+  </label>
+
+  <label>
+    장식 이미지
+    <input type="file" name="image" accept=".png,image/png" required>
+    <small>투명 배경 PNG · 최대 5MB</small>
+  </label>
+
+  <button class="button primary" type="submit" disabled>장식 올리기</button>
+</form>
+</section>
+<section id="ornament-list-section" hidden>
+  <h2>등록된 장식 목록</h2>
+  <p id="admin-ornament-status" role="status"></p>
+  <ul id="admin-ornament-list" style="padding:0;list-style:none"></ul>
+</section>
+<section id="letter-section" hidden>
+  <h2>편지 관리</h2>
+  <div id="admin-letters"></div>
+</section>
+</section>
+    <p id="status" role="status"></p>
+  </main>
+<script>
+  const adminMenus = document.querySelectorAll("[data-admin-menu]");
+  for (const menu of adminMenus) {
+    menu.addEventListener("click", () => {
+      for (const item of adminMenus) {
+        const active = item === menu;
+        item.setAttribute("aria-pressed", String(active));
+        item.classList.toggle("primary", active);
+        item.classList.toggle("secondary", !active);
+        document.getElementById(item.dataset.adminMenu).hidden = !active;
+      }
+    });
+  }
+</script>
+</body>
+</html>
