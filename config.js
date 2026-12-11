@@ -1,5 +1,5 @@
 window.MINT_CONFIG = {
-  endpoint: "https://script.google.com/macros/s/AKfycbxekCCutNHARm09DW58gNfveQlPq5tJATwSCcmHMJI_ji_RhCuC9xq2_hMzvpJvS9PF0Q/exec",
+  endpoint: "https://script.google.com/macros/s/AKfycbzHsKob-sWn6pjeOLN0AheQvFLThkIdfI35ez8kq7Gnp1six_iHaiqXRCyYiYzlRkx7jw/exec",
   background: "./assets/winter-village.png",
   treeImage: "./assets/mint-tree.png",
   music: ""
