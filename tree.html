@@ -35,113 +35,141 @@
       const result = await response.json();
       if (!result.ok) throw new Error(result.error);
 
-      const letters = result.data.letters.filter(letter => letter.tree === 1);
-      ornamentList.replaceChildren();
+      const totalTrees = Math.max(1, result.data.count || 1);
+      const requestedTree = Number(new URLSearchParams(location.search).get("tree"));
+      let currentTree = Number.isInteger(requestedTree)
+        ? Math.max(1, Math.min(totalTrees, requestedTree))
+        : 1;
+      const previous = document.getElementById("prev");
+      const next = document.getElementById("next");
+      const treeNumber = document.getElementById("tree-number");
 
-      for (const letter of letters) {
-        const slot = slots[letter.slot];
-        if (!slot) continue;
+      function renderTree() {
+        previous.disabled = currentTree <= 1;
+        next.disabled = currentTree >= totalTrees;
+        treeNumber.textContent = currentTree + " / " + totalTrees;
+        const letters = result.data.letters.filter(letter => letter.tree === currentTree);
+        ornamentList.replaceChildren();
 
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "ornament";
-        button.style.left = `${slot.x}%`;
-        button.style.top = `${slot.y}%`;
-        button.setAttribute("aria-label", `${letter.recipient}에게 온 편지 열기`);
+        for (const letter of letters) {
+          const slot = slots[letter.slot];
+          if (!slot) continue;
 
-        const picture = document.createElement("span");
-        picture.className = "token";
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "ornament";
+          button.style.left = `${slot.x}%`;
+          button.style.top = `${slot.y}%`;
+          button.setAttribute("aria-label", `${letter.recipient}에게 온 편지 열기`);
 
-        if (letter.ornament.image || letter.ornament.uploaded) {
-          const image = document.createElement("img");
-          MintOrnaments.show(image, letter.ornament);
-          image.alt = "";
-          picture.append(image);
-        } else {
-          picture.textContent = "🎁";
+          const picture = document.createElement("span");
+          picture.className = "token";
+
+          if (letter.ornament.image || letter.ornament.uploaded) {
+            const image = document.createElement("img");
+            MintOrnaments.show(image, letter.ornament);
+            image.alt = "";
+            picture.append(image);
+          } else {
+            picture.textContent = "🎁";
+          }
+
+          const name = document.createElement("small");
+          name.textContent = letter.recipient;
+          button.append(picture, name);
+
+          button.addEventListener("click", () => {
+    const popup = document.getElementById("letter");
+    const body = document.getElementById("letter-body");
+
+    const title = document.createElement("h2");
+    title.textContent = `${letter.recipient}에게`;
+
+    const notice = document.createElement("p");
+    notice.setAttribute("role", "status");
+    body.replaceChildren(title, notice);
+    popup.showModal();
+
+    if (!result.data.open) {
+      notice.textContent = "편지는 12월 25일 00:00부터 열 수 있어요.";
+      return;
+    }
+
+    async function readLetter(password = "") {
+      notice.textContent = "편지를 불러오고 있어요…";
+
+      try {
+        const response = await fetch(window.MINT_CONFIG.endpoint, {
+          method: "POST",
+          body: JSON.stringify({ action: "read", id: letter.id, password })
+        });
+
+        if (!response.ok) throw new Error(`서버 응답 오류 (${response.status})`);
+
+        const reply = await response.json();
+        if (!reply.ok) throw new Error(reply.error || "편지를 열 수 없어요.");
+        if (!notice.isConnected || !popup.open) return;
+
+        const message = document.createElement("p");
+        message.className = "message";
+        message.textContent = reply.data.message;
+
+        const sender = document.createElement("p");
+        sender.textContent = `보낸 사람 · ${reply.data.sender}`;
+        body.replaceChildren(title, message, sender);
+      } catch (error) {
+        notice.textContent = error.message;
+      }
+    }
+
+    if (letter.visibility !== "private") {
+      readLetter();
+      return;
+    }
+
+    const form = document.createElement("form");
+    const label = document.createElement("label");
+    label.textContent = "편지 비밀번호";
+
+    const input = document.createElement("input");
+    input.type = "password";
+    input.required = true;
+    input.maxLength = 128;
+    label.append(input);
+
+    const submit = document.createElement("button");
+    submit.type = "submit";
+    submit.textContent = "편지 열기";
+    form.append(label, submit);
+    body.insertBefore(form, notice);
+    input.focus();
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      submit.disabled = true;
+      await readLetter(input.value);
+      submit.disabled = false;
+    });
+  });
+          ornamentList.append(button);
         }
 
-        const name = document.createElement("small");
-        name.textContent = letter.recipient;
-        button.append(picture, name);
-
-        button.addEventListener("click", () => {
-  const popup = document.getElementById("letter");
-  const body = document.getElementById("letter-body");
-
-  const title = document.createElement("h2");
-  title.textContent = `${letter.recipient}에게`;
-
-  const notice = document.createElement("p");
-  notice.setAttribute("role", "status");
-  body.replaceChildren(title, notice);
-  popup.showModal();
-
-  if (!result.data.open) {
-    notice.textContent = "편지는 12월 25일 00:00부터 열 수 있어요.";
-    return;
-  }
-
-  async function readLetter(password = "") {
-    notice.textContent = "편지를 불러오고 있어요…";
-
-    try {
-      const response = await fetch(window.MINT_CONFIG.endpoint, {
-        method: "POST",
-        body: JSON.stringify({ action: "read", id: letter.id, password })
-      });
-
-      if (!response.ok) throw new Error(`서버 응답 오류 (${response.status})`);
-
-      const reply = await response.json();
-      if (!reply.ok) throw new Error(reply.error || "편지를 열 수 없어요.");
-      if (!notice.isConnected || !popup.open) return;
-
-      const message = document.createElement("p");
-      message.className = "message";
-      message.textContent = reply.data.message;
-
-      const sender = document.createElement("p");
-      sender.textContent = `보낸 사람 · ${reply.data.sender}`;
-      body.replaceChildren(title, message, sender);
-    } catch (error) {
-      notice.textContent = error.message;
-    }
-  }
-
-  if (letter.visibility !== "private") {
-    readLetter();
-    return;
-  }
-
-  const form = document.createElement("form");
-  const label = document.createElement("label");
-  label.textContent = "편지 비밀번호";
-
-  const input = document.createElement("input");
-  input.type = "password";
-  input.required = true;
-  input.maxLength = 128;
-  label.append(input);
-
-  const submit = document.createElement("button");
-  submit.type = "submit";
-  submit.textContent = "편지 열기";
-  form.append(label, submit);
-  body.insertBefore(form, notice);
-  input.focus();
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    submit.disabled = true;
-    await readLetter(input.value);
-    submit.disabled = false;
-  });
-});
-        ornamentList.append(button);
+        status.textContent = letters.length ? "" : "아직 달린 장식이 없어요.";
       }
 
-      status.textContent = letters.length ? "" : "아직 달린 장식이 없어요.";
+      function moveTree(direction) {
+        const target = currentTree + direction;
+        if (target < 1 || target > totalTrees) return;
+        currentTree = target;
+        const url = new URL(location.href);
+        url.searchParams.set("tree", String(currentTree));
+        history.replaceState(null, "", url);
+        renderTree();
+      }
+
+      previous.addEventListener("click", () => moveTree(-1));
+      next.addEventListener("click", () => moveTree(1));
+      renderTree();
     } catch (error) {
       status.textContent = `트리를 불러오지 못했어요 · ${error.message}`;
     }
