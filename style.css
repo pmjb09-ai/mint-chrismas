@@ -44,7 +44,7 @@ h1{font-family:"Batang","AppleMyungjo",serif;line-height:1.14;margin:.3rem 0 .9r
 .trunk{position:absolute;bottom:4%;left:46%;width:8%;height:12%;background:#805336;border-radius:7px}
 .ornament{position:absolute;transform:translate(-50%,-50%) rotate(var(--rotation,0deg)) scale(var(--scale,1));display:grid;justify-items:center;border:0;color:var(--white);background:none;padding:1px;min-width:44px}
 .ornament .token{filter:drop-shadow(0 2px 4px #09221a)}
-.ornament small{display:block;max-width:6.8ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem;background:#092d25ee;border-radius:999px;padding:0 .25rem}
+.ornament small{display:block;max-width:clamp(2.8rem,12vw,4.3rem);white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.2;font-size:.68rem;background:#092d25ee;border-radius:999px;padding:0 .25rem}
 .token{width:clamp(26px,7vw,40px);height:clamp(26px,7vw,40px);display:grid;place-items:center;font-size:clamp(18px,5vw,28px)}
 .token img{width:100%;height:100%;object-fit:contain}
 .painted{position:relative;--shade:#e69c83;--edge:#963e42}
