@@ -52,13 +52,16 @@
         ornamentList.replaceChildren();
 
         for (const letter of letters) {
-          const slot = slots[letter.slot];
+          const slot = letter.placement || slots[letter.slot];
           if (!slot) continue;
 
           const button = document.createElement("button");
           button.type = "button";
           button.className = "ornament";
           button.style.left = `${slot.x}%`;
+          button.style.setProperty("--scale", slot.scale ?? 1);
+          button.style.setProperty("--rotation", (slot.rotation ?? 0) + "deg");
+          button.style.zIndex = slot.z ?? 0;
           button.style.top = `${slot.y}%`;
           button.setAttribute("aria-label", `${letter.recipient}에게 온 편지 열기`);
 

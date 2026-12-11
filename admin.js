@@ -351,6 +351,128 @@ function setupAdmin() {
   const login = $("admin-login");
   const panel = $("admin-panel");
   let session = "";
+  $("admin-layout-menu").addEventListener("click", loadLayout);
+  const layoutTree = $("layout-tree");
+  const layoutArt = $("layout-art");
+  const layoutForm = $("layout-form");
+  const layoutNote = $("layout-status");
+  const layoutKeys = ["x", "y", "scale", "rotation", "z"];
+  let layoutLetters = [];
+  let selectedId = "";
+
+  function placementFor(letter) {
+    return { ...slots[letter.slot], scale: 1, rotation: 0, z: 0, ...letter.placement };
+  }
+
+  function draftPlacement() {
+    return Object.fromEntries(layoutKeys.map((key) => [key, layoutForm.elements[key].valueAsNumber]));
+  }
+
+  function renderLayout() {
+    layoutArt.replaceChildren();
+    for (const letter of layoutLetters.filter((entry) => entry.tree === Number(layoutTree.value))) {
+      if (!slots[letter.slot]) continue;
+      const active = letter.id === selectedId;
+      const point = active && layoutForm.checkValidity() ? draftPlacement() : placementFor(letter);
+      const button = element("button", undefined, "ornament");
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(active));
+      button.setAttribute("aria-label", letter.recipient + " 장식 편집");
+      button.style.left = point.x + "%";
+      button.style.top = point.y + "%";
+      button.style.setProperty("--scale", point.scale);
+      button.style.setProperty("--rotation", point.rotation + "deg");
+      button.style.zIndex = point.z;
+      const image = new Image(32, 32);
+      image.alt = "";
+      if (letter.ornament.image || letter.ornament.uploaded) MintOrnaments.show(image, letter.ornament);
+      const label = element("small", letter.recipient);
+      if (image.src || letter.ornament.uploaded) button.append(image);
+      button.append(label);
+      button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        selectedId = letter.id;
+        for (const [key, value] of Object.entries(placementFor(letter))) {
+          if (layoutKeys.includes(key)) layoutForm.elements[key].value = value;
+        }
+        layoutForm.hidden = false;
+        layoutNote.textContent = letter.recipient + " 장식을 선택했어요.";
+        renderLayout();
+        layoutForm.elements.x.focus();
+      });
+      layoutArt.append(button);
+    }
+  }
+
+  async function loadLayout() {
+    const activeSession = session;
+    layoutTree.disabled = true;
+    layoutForm.hidden = true;
+    selectedId = "";
+    layoutArt.replaceChildren();
+    layoutNote.textContent = "트리 배치를 불러오고 있어요.";
+    try {
+      const data = await request("tree");
+      if (activeSession !== session) return;
+      layoutLetters = data.letters;
+      const current = layoutTree.value;
+      layoutTree.replaceChildren();
+      for (let tree = 1; tree <= data.count; tree++) {
+        const option = element("option", tree + "번 트리");
+        option.value = String(tree);
+        layoutTree.append(option);
+      }
+      if (Number(current) >= 1 && Number(current) <= data.count) layoutTree.value = current;
+      layoutTree.disabled = false;
+      layoutNote.textContent = layoutLetters.length ? "장식을 선택한 뒤 트리 위에서 새 위치를 눌러 주세요." : "달린 장식이 없어요.";
+      renderLayout();
+    } catch (error) {
+      layoutNote.textContent = error.message;
+    }
+  }
+
+  layoutTree.addEventListener("change", () => {
+    selectedId = "";
+    layoutForm.hidden = true;
+    renderLayout();
+  });
+
+  layoutArt.addEventListener("click", (event) => {
+    if (!selectedId || layoutForm.querySelector("fieldset").disabled) return;
+    const rect = layoutArt.getBoundingClientRect();
+    layoutForm.elements.x.value = Math.round((event.clientX - rect.left) * 100 / rect.width);
+    layoutForm.elements.y.value = Math.round((event.clientY - rect.top) * 100 / rect.height);
+    renderLayout();
+  });
+  layoutForm.addEventListener("input", renderLayout);
+  $("layout-cancel").addEventListener("click", () => {
+    selectedId = "";
+    layoutForm.hidden = true;
+    layoutNote.textContent = "편집을 취소했어요.";
+    renderLayout();
+  });
+  layoutForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!selectedId) return;
+    const id = selectedId;
+    const placement = event.submitter.id === "layout-reset" ? null : draftPlacement();
+    const fields = layoutForm.querySelector("fieldset");
+    fields.disabled = true;
+    try {
+      await request("adminSavePlacement", { session, id, placement });
+      const letter = layoutLetters.find((entry) => entry.id === id);
+      if (letter) letter.placement = placement;
+      selectedId = "";
+      layoutForm.hidden = true;
+      layoutNote.textContent = placement ? "장식 배치를 저장했어요." : "장식을 기본 배치로 돌렸어요.";
+      renderLayout();
+    } catch (error) {
+      layoutNote.textContent = error.message;
+    } finally {
+      fields.disabled = false;
+    }
+  });
+
   const catalogMenu = $("admin-ornament-menu");
   let catalogLoad = 0;
   catalogMenu.addEventListener("click", async () => {

@@ -18,6 +18,7 @@
       <nav aria-label="관리자 메뉴" style="display:flex;flex-wrap:wrap;gap:.75rem;margin:1.25rem 0">
   <button class="button primary" type="button" data-admin-menu="ornament-section" aria-controls="ornament-section" aria-pressed="true">오너먼트 관리</button>
   <button id="admin-ornament-menu" class="button secondary" type="button" data-admin-menu="ornament-list-section" aria-controls="ornament-list-section" aria-pressed="false">등록된 장식 목록</button>
+  <button id="admin-layout-menu" class="button secondary" type="button" data-admin-menu="layout-section" aria-controls="layout-section" aria-pressed="false">트리 배치</button>
   <button class="button secondary" type="button" data-admin-menu="letter-section" aria-controls="letter-section" aria-pressed="false">편지 관리</button>
 </nav>
 <section id="ornament-section">
@@ -41,6 +42,32 @@
   <h2>등록된 장식 목록</h2>
   <p id="admin-ornament-status" role="status"></p>
   <ul id="admin-ornament-list" style="padding:0;list-style:none"></ul>
+</section>
+<section id="layout-section" hidden>
+  <h2>트리 배치 편집</h2>
+  <label>편집할 트리<select id="layout-tree" disabled></select></label>
+  <p id="layout-status" role="status"></p>
+  <div class="tree-art" style="aspect-ratio:1087/1446">
+    <div class="tree-picture" aria-hidden="true" style="background-image:url('./assets/mint-tree.png')"></div>
+    <div id="layout-art" style="position:absolute;inset:0"></div>
+  </div>
+  <form id="layout-form" hidden>
+    <fieldset>
+      <legend>선택한 장식</legend>
+      <div class="fields">
+        <label>가로 위치 (%)<input name="x" type="number" min="0" max="100" step="1" required></label>
+        <label>세로 위치 (%)<input name="y" type="number" min="0" max="100" step="1" required></label>
+        <label>크기 배율<input name="scale" type="number" min="0.5" max="2" step="0.1" required></label>
+        <label>각도 (°)<input name="rotation" type="number" min="-180" max="180" step="1" required></label>
+        <label>겹침 순서<input name="z" type="number" min="0" max="20" step="1" required></label>
+      </div>
+      <div class="fields" style="margin-top:1rem">
+        <button type="submit" class="button primary">배치 저장</button>
+        <button id="layout-cancel" type="button" class="button secondary">취소</button>
+        <button id="layout-reset" type="submit" formnovalidate class="button secondary">기본 배치 복원</button>
+      </div>
+    </fieldset>
+  </form>
 </section>
 <section id="letter-section" hidden>
   <h2>편지 관리</h2>
