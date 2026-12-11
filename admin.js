@@ -368,6 +368,14 @@ function setupAdmin() {
     return Object.fromEntries(layoutKeys.map((key) => [key, layoutForm.elements[key].valueAsNumber]));
   }
 
+  function selectLayoutLetter(letter, point) {
+    selectedId = letter.id;
+    for (const key of layoutKeys) layoutForm.elements[key].value = point[key];
+    layoutForm.hidden = false;
+    layoutNote.textContent = letter.recipient + " 장식을 선택했어요. 옮긴 뒤 배치 저장을 눌러 주세요.";
+  }
+
+
   function renderLayout() {
     layoutArt.replaceChildren();
     for (const letter of layoutLetters.filter((entry) => entry.tree === Number(layoutTree.value))) {
@@ -389,17 +397,59 @@ function setupAdmin() {
       const label = element("small", letter.recipient);
       if (image.src || letter.ornament.uploaded) button.append(image);
       button.append(label);
+      button.style.touchAction = "none";
+      button.style.cursor = "grab";
+      image.draggable = false;
+      let drag = null;
+      let moved = false;
+      button.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || layoutForm.querySelector("fieldset").disabled) return;
+        const bounds = layoutArt.getBoundingClientRect();
+        const origin = selectedId === letter.id && layoutForm.checkValidity() ? draftPlacement() : placementFor(letter);
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY, point: origin, bounds };
+        moved = false;
+        button.setPointerCapture(event.pointerId);
+      });
+      button.addEventListener("pointermove", (event) => {
+        if (!drag || drag.id !== event.pointerId) return;
+        const dx = event.clientX - drag.x;
+        const dy = event.clientY - drag.y;
+        if (!moved && Math.hypot(dx, dy) < 4) return;
+        if (!moved) {
+          moved = true;
+          selectLayoutLetter(letter, drag.point);
+          layoutArt.querySelectorAll("button").forEach((item) => {
+            item.setAttribute("aria-pressed", String(item === button));
+          });
+          button.style.cursor = "grabbing";
+        }
+        const clamp = (value) => Math.max(0, Math.min(100, Math.round(value)));
+        const x = clamp(drag.point.x + dx * 100 / drag.bounds.width);
+        const y = clamp(drag.point.y + dy * 100 / drag.bounds.height);
+        layoutForm.elements.x.value = x;
+        layoutForm.elements.y.value = y;
+        button.style.left = x + "%";
+        button.style.top = y + "%";
+      });
+      function stopDragging() {
+        drag = null;
+        button.style.cursor = "grab";
+      }
+      button.addEventListener("pointerup", stopDragging);
+      button.addEventListener("pointercancel", stopDragging);
+      button.addEventListener("lostpointercapture", stopDragging);
       button.addEventListener("click", (event) => {
         event.stopPropagation();
-        selectedId = letter.id;
-        for (const [key, value] of Object.entries(placementFor(letter))) {
-          if (layoutKeys.includes(key)) layoutForm.elements[key].value = value;
+        if (moved && event.detail > 0) {
+          moved = false;
+          renderLayout();
+          return;
         }
-        layoutForm.hidden = false;
-        layoutNote.textContent = letter.recipient + " 장식을 선택했어요.";
+        selectLayoutLetter(letter, point);
         renderLayout();
         layoutForm.elements.x.focus();
       });
+
       layoutArt.append(button);
     }
   }
@@ -424,7 +474,7 @@ function setupAdmin() {
       }
       if (Number(current) >= 1 && Number(current) <= data.count) layoutTree.value = current;
       layoutTree.disabled = false;
-      layoutNote.textContent = layoutLetters.length ? "장식을 선택한 뒤 트리 위에서 새 위치를 눌러 주세요." : "달린 장식이 없어요.";
+      layoutNote.textContent = layoutLetters.length ? "장식을 끌어서 옮기거나, 장식을 고른 뒤 새 위치를 눌러 주세요." : "달린 장식이 없어요.";
       renderLayout();
     } catch (error) {
       layoutNote.textContent = error.message;
@@ -455,16 +505,21 @@ function setupAdmin() {
     event.preventDefault();
     if (!selectedId) return;
     const id = selectedId;
-    const placement = event.submitter.id === "layout-reset" ? null : draftPlacement();
+    const letter = layoutLetters.find((entry) => entry.id === id);
+    if (!letter) return;
+    const restoring = event.submitter?.id === "layout-reset";
+    const placement = restoring
+      ? { ...placementFor(letter), ...slots[letter.slot] }
+      : draftPlacement();
     const fields = layoutForm.querySelector("fieldset");
     fields.disabled = true;
     try {
       await request("adminSavePlacement", { session, id, placement });
-      const letter = layoutLetters.find((entry) => entry.id === id);
-      if (letter) letter.placement = placement;
+
+      letter.placement = placement;
       selectedId = "";
       layoutForm.hidden = true;
-      layoutNote.textContent = placement ? "장식 배치를 저장했어요." : "장식을 기본 배치로 돌렸어요.";
+      layoutNote.textContent = restoring ? "장식을 원래 자리에 돌려놓았어요." : "장식 배치를 저장했어요.";
       renderLayout();
     } catch (error) {
       layoutNote.textContent = error.message;
