@@ -123,7 +123,12 @@ password: fields.get("password") ?? "",
     throw new Error(result.error || "편지를 저장하지 못했어요.");
   }
 
-  registrationStatus.textContent = "Google Sheets에 테스트 편지를 저장했어요!";
+  const treeNumber = result.data?.tree;
+  const destination = new URL("./tree.html", location.href);
+  if (Number.isInteger(treeNumber) && treeNumber > 0) {
+    destination.searchParams.set("tree", String(treeNumber));
+  }
+  location.assign(destination.href);
 } catch (error) {
   registrationStatus.textContent = `등록 실패 · ${error.message}`;
   registerButton.disabled = false;
