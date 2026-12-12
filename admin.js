@@ -23,6 +23,9 @@ const basicOrnaments = [
 const rows = [[50], [43,57], [36,50,64], [32,50,68], [27,50,73], [23,50,77], [17,50,83], [31,69]];
 const slotHeights = [12, 22, 31, 40, 49, 59, 68, 76];
 const slots = rows.flatMap((columns, row) => columns.map((x) => ({ x, y: slotHeights[row] })));
+slots.push(
+  { x: 40, y: 45 }, { x: 60, y: 45 }, { x: 37, y: 64 }, { x: 63, y: 64 }, { x: 50, y: 76 }
+);
 const sampleNames = ["슬룡이", "민트", "초코", "다람", "구름", "별이", "소금", "하루", "모카"];
 
 function readDemo() {

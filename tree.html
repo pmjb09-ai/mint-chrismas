@@ -11,7 +11,7 @@
   document.addEventListener("DOMContentLoaded", async () => {
     const treePicture = document.querySelector(".tree-picture");
     treePicture.classList.add("custom");
-    treePicture.style.backgroundImage = 'url("./assets/mint-tree.png")';
+    treePicture.style.backgroundImage = 'url("./assets/mint-tree.png?v=e1eeafc")';
 
     const status = document.getElementById("status");
     const ornamentList = document.getElementById("ornaments");
@@ -20,6 +20,9 @@
     const heights = [12, 22, 31, 40, 49, 59, 68, 76];
     const slots = rows.flatMap((row, index) =>
       row.map(x => ({ x, y: heights[index] }))
+    );
+    slots.push(
+      { x: 40, y: 45 }, { x: 60, y: 45 }, { x: 37, y: 64 }, { x: 63, y: 64 }, { x: 50, y: 76 }
     );
 
     status.textContent = "트리를 불러오고 있어요.";
