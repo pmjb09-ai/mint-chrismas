@@ -516,7 +516,12 @@ function setupAdmin() {
     try {
       await request("adminSavePlacement", { session, id, placement });
 
-      letter.placement = placement;
+      const savedTree = await request("tree");
+      const savedLetter = savedTree.letters.find((entry) => entry.id === id);
+      if (!savedLetter?.placement || layoutKeys.some((key) => savedLetter.placement[key] !== placement[key])) {
+        throw new Error("서버에서 저장된 좌표를 다시 읽지 못했어요. 새로고침 전에 Letters의 placement 값을 확인해 주세요.");
+      }
+      letter.placement = savedLetter.placement;
       selectedId = "";
       layoutForm.hidden = true;
       layoutNote.textContent = restoring ? "장식을 원래 자리에 돌려놓았어요." : "장식 배치를 저장했어요.";
