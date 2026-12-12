@@ -38,20 +38,21 @@
       const result = await response.json();
       if (!result.ok) throw new Error(result.error);
 
-      const totalTrees = Math.max(1, result.data.count || 1);
+      const treeIds = [...new Set(result.data.letters.map((letter) => letter.tree))]
+        .sort((first, second) => first - second);
+      if (treeIds.length === 0) treeIds.push(1);
+      const totalTrees = treeIds.length;
       const requestedTree = Number(new URLSearchParams(location.search).get("tree"));
-      let currentTree = Number.isInteger(requestedTree)
-        ? Math.max(1, Math.min(totalTrees, requestedTree))
-        : 1;
+      let treeIndex = Math.max(0, treeIds.indexOf(requestedTree));
       const previous = document.getElementById("prev");
       const next = document.getElementById("next");
       const treeNumber = document.getElementById("tree-number");
 
       function renderTree() {
-        previous.disabled = currentTree <= 1;
-        next.disabled = currentTree >= totalTrees;
-        treeNumber.textContent = currentTree + " / " + totalTrees;
-        const letters = result.data.letters.filter(letter => letter.tree === currentTree);
+        previous.disabled = treeIndex === 0;
+        next.disabled = treeIndex === totalTrees - 1;
+        treeNumber.textContent = (treeIndex + 1) + " / " + totalTrees;
+        const letters = result.data.letters.filter(letter => letter.tree === treeIds[treeIndex]);
         ornamentList.replaceChildren();
 
         for (const letter of letters) {
@@ -164,11 +165,11 @@
       }
 
       function moveTree(direction) {
-        const target = currentTree + direction;
-        if (target < 1 || target > totalTrees) return;
-        currentTree = target;
+        const target = treeIndex + direction;
+        if (target < 0 || target >= totalTrees) return;
+        treeIndex = target;
         const url = new URL(location.href);
-        url.searchParams.set("tree", String(currentTree));
+        url.searchParams.set("tree", String(treeIds[treeIndex]));
         history.replaceState(null, "", url);
         renderTree();
       }
