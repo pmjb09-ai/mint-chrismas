@@ -17,7 +17,7 @@
     <h1>편지 쓰기</h1>
     <form id="write-form">
       <fieldset><legend>장식 선택</legend><div class="choices" id="choices"></div><a class="button secondary" href="./ornaments.html">장식 다시 고르기</a></fieldset>
-      <div class="fields"><label>보내는 사람<input id="sender" name="sender" autocomplete="off" maxlength="40" required></label><label>받는 사람<input name="recipient" autocomplete="off" maxlength="40" required></label></div>
+      <div class="fields"><label>보내는 사람<input id="sender" name="sender" autocomplete="off" maxlength="40" required></label><label>받는 사람 닉네임 (5글자 이내)<input name="recipient" autocomplete="off" maxlength="5" required></label></div>
       <label class="check"><input id="anonymous" type="checkbox" name="anonymous"> 익명으로 보내기</label>
       <label>공개 설정<select id="visibility" name="visibility"><option value="public">공개 편지</option><option value="private">비공개 편지</option></select></label>
       <label id="password-field" hidden>편지 비밀번호<input id="password" type="password" name="password" maxlength="128" autocomplete="new-password"><small>받는 사람에게 비밀번호를 따로 전달해 주세요.</small></label>
