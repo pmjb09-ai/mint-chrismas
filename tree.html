@@ -152,6 +152,9 @@
     if (letter.anonymous === true) {
       hint.textContent = "기획부 부서관리자에게 이 편지의 열람 코드를 문의해 주세요.";
     } else if (typeof letter.senderName === "string" && letter.senderName.trim()) {
+      const senderLabel = document.createElement("p");
+      senderLabel.textContent = "보낸 사람: " + letter.senderName;
+      form.append(senderLabel);
       hint.textContent = letter.senderName + "님에게 비밀번호를 물어봐 주세요.";
     } else {
       hint.textContent = "보낸 분에게 비밀번호를 물어봐 주세요.";
