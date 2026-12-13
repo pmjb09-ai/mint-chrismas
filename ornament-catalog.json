@@ -25,6 +25,16 @@
         "image":  "./assets/ornarments/%EB%A6%AC%EB%B3%B8.png"
     },
     {
+        "id":  "static-2981eba13d23",
+        "name":  "별",
+        "image":  "./assets/ornarments/%EB%B3%84.png"
+    },
+    {
+        "id":  "static-c319084e1c11",
+        "name":  "빵",
+        "image":  "./assets/ornarments/%EB%B9%B5.png"
+    },
+    {
         "id":  "static-4ba799d528c5",
         "name":  "산타모자(2)",
         "image":  "./assets/ornarments/%EC%82%B0%ED%83%80%EB%AA%A8%EC%9E%90(2).png"
@@ -98,5 +108,15 @@
         "id":  "static-a158e316e559",
         "name":  "크리스마스 쿠키",
         "image":  "./assets/ornarments/%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%20%EC%BF%A0%ED%82%A4.png"
+    },
+    {
+        "id":  "static-df012b67782d",
+        "name":  "트리",
+        "image":  "./assets/ornarments/%ED%8A%B8%EB%A6%AC.png"
+    },
+    {
+        "id":  "static-2f237b0c2fea",
+        "name":  "펭귄",
+        "image":  "./assets/ornarments/%ED%8E%AD%EA%B7%84.png"
     }
 ]
