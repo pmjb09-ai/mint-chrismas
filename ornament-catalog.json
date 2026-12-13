@@ -25,6 +25,11 @@
         "image":  "./assets/ornarments/%EB%A6%AC%EB%B3%B8.png"
     },
     {
+        "id":  "static-4ba799d528c5",
+        "name":  "산타모자(2)",
+        "image":  "./assets/ornarments/%EC%82%B0%ED%83%80%EB%AA%A8%EC%9E%90(2).png"
+    },
+    {
         "id":  "static-1fadd928e15b",
         "name":  "산타모자",
         "image":  "./assets/ornarments/%EC%82%B0%ED%83%80%EB%AA%A8%EC%9E%90.png"
@@ -93,10 +98,5 @@
         "id":  "static-a158e316e559",
         "name":  "크리스마스 쿠키",
         "image":  "./assets/ornarments/%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%20%EC%BF%A0%ED%82%A4.png"
-    },
-    {
-        "id":  "static-080cfab30acc",
-        "name":  "트리 오너먼트",
-        "image":  "./assets/ornarments/%ED%8A%B8%EB%A6%AC%20%EC%98%A4%EB%84%88%EB%A8%BC%ED%8A%B8.png"
     }
 ]
