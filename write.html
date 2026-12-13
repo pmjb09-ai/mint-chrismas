@@ -46,6 +46,19 @@
   anonymous.addEventListener("change", updateLetterFields);
   visibility.addEventListener("change", updateLetterFields);
   updateLetterFields();
+
+  const messageInput = document.getElementById("message");
+  const letterCounter = document.getElementById("counter");
+
+  function updateLetterCounter() {
+    const count = messageInput.value.length.toLocaleString("ko-KR");
+    const limit = messageInput.maxLength.toLocaleString("ko-KR");
+    letterCounter.textContent = count + " / " + limit + "자";
+  }
+
+  messageInput.addEventListener("input", updateLetterCounter);
+  window.addEventListener("pageshow", updateLetterCounter);
+  updateLetterCounter();
   const letterForm = document.getElementById("write-form");
 const registerButton = document.getElementById("submit");
 const registrationStatus = document.getElementById("status");
