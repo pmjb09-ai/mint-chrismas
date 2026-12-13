@@ -20,8 +20,8 @@
       <label class="check"><input id="anonymous" type="checkbox" name="anonymous"> 익명으로 보내기</label>
       <label>공개 설정<select id="visibility" name="visibility"><option value="public">공개 편지</option><option value="private">비공개 편지</option></select></label>
       <label id="password-field" hidden>편지 비밀번호<input id="password" type="password" name="password" maxlength="128" autocomplete="new-password"><small>받는 사람에게 비밀번호를 따로 전달해 주세요.</small></label>
-      <label>편지 내용<textarea name="message" id="message" required maxlength="1000" rows="7" aria-describedby="counter"></textarea></label>
-      <output id="counter">0 / 1,000자</output>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:.5rem"><label for="message">편지 내용</label><output id="counter" for="message" style="margin:0;white-space:nowrap;color:#f6dfa4">0 / 1,000자</output></div>
+      <textarea name="message" id="message" required maxlength="1000" rows="7" aria-describedby="counter"></textarea>
       <p class="hint">편지는 12월 25일 00:00(KST)부터 열 수 있어요. 저장된 원본에 접근할 수 있는 담당자가 있으니 민감한 개인정보는 적지 말아 주세요.</p>
       <p id="status" role="status"></p><button class="button primary" id="submit" type="submit" disabled>트리에 장식 달기</button>
     </form>
