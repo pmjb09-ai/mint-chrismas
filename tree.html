@@ -147,7 +147,17 @@
     const submit = document.createElement("button");
     submit.type = "submit";
     submit.textContent = "편지 열기";
-    form.append(label, submit);
+    const hint = document.createElement("p");
+    hint.id = "letter-password-hint";
+    if (letter.anonymous === true) {
+      hint.textContent = "기획부 부서관리자에게 이 편지의 열람 코드를 문의해 주세요.";
+    } else if (typeof letter.senderName === "string" && letter.senderName.trim()) {
+      hint.textContent = letter.senderName + "님에게 비밀번호를 물어봐 주세요.";
+    } else {
+      hint.textContent = "보낸 분에게 비밀번호를 물어봐 주세요.";
+    }
+    input.setAttribute("aria-describedby", hint.id);
+    form.append(hint, label, submit);
     body.insertBefore(form, notice);
     input.focus();
 
