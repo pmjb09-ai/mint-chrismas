@@ -111,3 +111,10 @@ dialog::backdrop{background:#041815b5}
 body[data-page="home"] {
   --winter: url("./assets/winter-village.png");
 }
+/* Background music controls */
+.top-actions { flex-wrap: wrap }
+.music-volume { display: inline-flex; align-items: center; gap: .28rem; min-height: 44px; color: #e7f0e9; font-size: .75rem; white-space: nowrap }
+.music-volume input[type="range"] { width: clamp(2.7rem, 12vw, 5rem); margin: 0; accent-color: #9ddcc3 }
+.music-notice { flex-basis: 100%; font-size: .75rem }
+.music-notice:empty { display: none }
+.ornament-music { justify-content: flex-end }

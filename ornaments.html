@@ -7,10 +7,14 @@
   <link rel="stylesheet" href="./style.css">
 <script src="./config.js" defer></script>
 <script src="./ornament-assets.js" defer></script>
+  <script src="./music.js" defer></script>
 </head>
 <body>
   <main class="sheet">
     <a class="back" href="./index.html">메인으로</a>
+    <div class="top-actions ornament-music">
+      <button class="icon" id="music" type="button" aria-label="배경음악 재생" aria-pressed="false">♫</button>
+    </div>
     <h1>장식 고르기</h1>
     <p>편지와 함께 트리에 달 장식을 골라 주세요.</p>
     <div class="choices" id="ornament-catalog"></div><p id="catalog-status" role="status">장식을 불러오고 있어요.</p>

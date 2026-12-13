@@ -107,52 +107,6 @@ function token(ornament) {
   return node;
 }
 
-function setupSound() {
-  const button = $("music");
-  const music = config.music ? new Audio(config.music) : null;
-  let context, notes;
-  let playing = false;
-  const melody = [64, 67, 69, 67, 62, 64, 60, null, 64, 67, 72, 71, 69, 67, 64, null];
-  if (music) { music.loop = true; music.volume = .25; }
-  button.addEventListener("click", async () => {
-    try {
-      if (playing) {
-        music?.pause();
-        clearInterval(notes);
-        await context?.suspend();
-      } else if (music) {
-        await music.play();
-      } else {
-        context ||= new AudioContext();
-        await context.resume();
-        let beat = 0;
-        const playNote = () => {
-          const note = melody[beat++ % melody.length];
-          if (note === null) return;
-          const tone = context.createOscillator();
-          const volume = context.createGain();
-          const time = context.currentTime;
-          tone.type = "sine";
-          tone.frequency.value = 440 * 2 ** ((note - 69) / 12);
-          volume.gain.setValueAtTime(.001, time);
-          volume.gain.exponentialRampToValueAtTime(.09, time + .03);
-          volume.gain.exponentialRampToValueAtTime(.001, time + .7);
-          tone.connect(volume).connect(context.destination);
-          tone.start(time);
-          tone.stop(time + .71);
-        };
-        playNote();
-        notes = setInterval(playNote, 570);
-      }
-      playing = !playing;
-      button.setAttribute("aria-pressed", String(playing));
-      button.setAttribute("aria-label", playing ? "배경음악 음소거" : "배경음악 재생");
-    } catch {
-      button.setAttribute("aria-label", "배경음악을 재생할 수 없음");
-    }
-  });
-}
-
 async function setupWrite() {
   const form = $("write-form");
   const submit = $("submit");
@@ -652,7 +606,6 @@ function setupAdmin() {
 }
 
 if (config.background) document.body.style.setProperty("--winter", 'url("' + config.background + '")');
-setupSound();
 const page = document.body.dataset.page;
 if (page === "tree") setupTree();
 if (page === "write") setupWrite().catch((error) => status(error.message));
