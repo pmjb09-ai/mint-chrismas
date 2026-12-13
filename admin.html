@@ -9,10 +9,9 @@
   <script src="./config.js" defer></script>
   <script src="./admin.js?v=tree-25-slots" defer></script>
   <script src="./ornament-assets.js" defer></script>
-  <script src="./music.js?v=2" defer></script>
 </head>
 <body data-page="admin">
-  <header class="top"><a class="brand" href="./index.html"><span aria-hidden="true">✦</span> MINT CHRISTMAS</a><div class="top-actions"><button class="icon" id="music" type="button" aria-label="배경음악 재생" aria-pressed="false">♫</button><label class="music-volume" for="music-volume">음량 <input id="music-volume" type="range" min="0" max="100" step="1" value="25"></label><span class="music-notice" id="music-notice" role="status"></span><a class="icon" href="./admin.html" aria-label="관리자 설정">⚙</a></div></header>
+  <header class="top"><a class="brand" href="./index.html"><span aria-hidden="true">✦</span> MINT CHRISTMAS</a><div class="top-actions"><a class="icon" href="./admin.html" aria-label="관리자 설정">⚙</a></div></header>
   <main class="sheet"><a class="back" href="./index.html">메인으로</a><h1>운영자 모드</h1>
     <form id="admin-login"><label>관리자 비밀번호<input type="password" name="password" required autocomplete="current-password"></label><button class="button primary">로그인</button></form>
     <section id="admin-panel" hidden><button id="logout" class="button secondary" type="button">로그아웃</button>
