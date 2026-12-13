@@ -27,6 +27,21 @@
     </form>
   </main>
   <script>
+    (() => {
+      const message = document.getElementById("message");
+      const counter = document.getElementById("counter");
+
+      function updateCount() {
+        counter.textContent = message.value.length + " / 1,000자";
+      }
+
+      message.addEventListener("input", updateCount);
+      message.addEventListener("compositionend", updateCount);
+      window.addEventListener("pageshow", updateCount);
+      updateCount();
+    })();
+  </script>
+  <script>
   const anonymous = document.getElementById("anonymous");
   const sender = document.getElementById("sender");
   const visibility = document.getElementById("visibility");
@@ -47,18 +62,6 @@
   visibility.addEventListener("change", updateLetterFields);
   updateLetterFields();
 
-  const messageInput = document.getElementById("message");
-  const letterCounter = document.getElementById("counter");
-
-  function updateLetterCounter() {
-    const count = messageInput.value.length.toLocaleString("ko-KR");
-    const limit = messageInput.maxLength.toLocaleString("ko-KR");
-    letterCounter.textContent = count + " / " + limit + "자";
-  }
-
-  messageInput.addEventListener("input", updateLetterCounter);
-  window.addEventListener("pageshow", updateLetterCounter);
-  updateLetterCounter();
   const letterForm = document.getElementById("write-form");
 const registerButton = document.getElementById("submit");
 const registrationStatus = document.getElementById("status");
