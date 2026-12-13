@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#092b29">
   <title>편지 쓰기 · 민트의 크리스마스 트리</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=music-controls-2">
   <script src="./config.js" defer></script>
 <script src="./ornament-assets.js" defer></script>
-  <script src="./music.js" defer></script>
+  <script src="./music.js?v=2" defer></script>
 </head>
 <body data-page="write">
-  <header class="top"><a class="brand" href="./index.html"><span aria-hidden="true">✦</span> MINT CHRISTMAS</a><div class="top-actions"><button class="icon" id="music" type="button" aria-label="배경음악 재생" aria-pressed="false">♫</button><a class="icon" href="./admin.html" aria-label="관리자 설정">⚙</a></div></header>
+  <header class="top"><a class="brand" href="./index.html"><span aria-hidden="true">✦</span> MINT CHRISTMAS</a><div class="top-actions"><button class="icon" id="music" type="button" aria-label="배경음악 재생" aria-pressed="false">♫</button><label class="music-volume" for="music-volume">음량 <input id="music-volume" type="range" min="0" max="100" step="1" value="25"></label><span class="music-notice" id="music-notice" role="status"></span><a class="icon" href="./admin.html" aria-label="관리자 설정">⚙</a></div></header>
   <main class="sheet">
     <a class="back" href="./tree.html">트리 보러 가기</a>
     <h1>편지 쓰기</h1>

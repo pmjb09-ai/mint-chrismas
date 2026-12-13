@@ -2,16 +2,17 @@
 
 (() => {
   const button = document.getElementById("music");
-  if (!button) return;
+  const volume = document.getElementById("music-volume");
+  if (!button || !volume) return;
   const audio = new Audio("./assets/light-again.mp3");
   audio.preload = "none";
   audio.loop = true;
   const key = "mint-site-music";
-  let state = { playing: false, volume: .25, position: 0 };
+  let state = { playing: true, volume: .25, position: 0 };
   try {
     const saved = JSON.parse(sessionStorage.getItem(key));
     if (saved) {
-      state.playing = saved.playing === true;
+      if (typeof saved.playing === "boolean") state.playing = saved.playing;
       if (Number.isFinite(saved.volume)) state.volume = Math.max(0, Math.min(1, saved.volume));
       if (Number.isFinite(saved.position)) state.position = Math.max(0, saved.position);
     }
@@ -19,19 +20,8 @@
 
   let audioContext;
   let gain;
-  const label = document.createElement("label");
-  label.className = "music-volume";
-  const caption = document.createElement("span");
-  caption.textContent = "음량";
-  const volume = document.createElement("input");
-  Object.assign(volume, { type: "range", min: "0", max: "100", step: "1", value: String(Math.round(state.volume * 100)) });
-  label.append(caption, volume);
-  button.after(label);
-
-  const notice = document.createElement("span");
-  notice.className = "music-notice";
-  notice.setAttribute("role", "status");
-  label.after(notice);
+  volume.value = String(Math.round(state.volume * 100));
+  const notice = document.getElementById("music-notice");
 
   function save() {
     try { sessionStorage.setItem(key, JSON.stringify(state)); }
@@ -117,5 +107,9 @@
     save();
   });
 
+  document.addEventListener("click", (event) => {
+    if (button.contains(event.target) || !state.playing) return;
+    if (audio.paused || (audioContext && audioContext.state !== "running")) play(true);
+  });
   if (state.playing) play(false);
 })();
