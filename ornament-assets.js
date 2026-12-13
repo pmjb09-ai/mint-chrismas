@@ -41,7 +41,10 @@ window.MintOrnaments = (() => {
       if (result.status !== "fulfilled") continue;
       for (const item of result.value) items.set(item.id, item);
     }
-    return [...items.values()].filter((item) => item.image || item.uploaded);
+    const byName = new Intl.Collator("ko", { numeric: true });
+    return [...items.values()]
+      .filter((item) => item.image || item.uploaded)
+      .sort((first, second) => byName.compare(first.name, second.name));
   }
 
   return { call, show, catalog };
