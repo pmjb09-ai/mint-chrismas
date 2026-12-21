@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>민트의 첫 번째 크리스마스</title>
+  <link rel="stylesheet" href="./story.css">
+  <script src="./episode-4.js" defer></script>
+  <script src="./story.js" defer></script>
+</head>
+<body>
+  <main class="story">
+    <header class="story-controls" aria-label="재생 조작">
+      <button id="pause" type="button">일시정지</button>
+      <a id="skip" href="../tree.html">건너뛰기</a>
+    </header>
+    <div class="stage" id="stage" aria-hidden="true">
+      <img class="background" id="background-previous" alt=""><img class="background" id="background" alt="">
+      <img class="character" id="character" src="./assets/slyong-cutout.png" alt="">
+      <img id="rabbit-actor" class="rabbit-actor" src="./assets/rabbit-comic.png" alt="" hidden>
+      <div class="scene-ornaments">
+        <img src="./assets/scene-bell.png" alt="">
+        <img src="./assets/scene-hat.png" alt="">
+        <img src="./assets/scene-stocking.png" alt="">
+      </div>
+      <span id="speaker-arrow" hidden></span>
+      <span id="story-title-card" hidden></span><span class="star">✦</span>
+    </div>
+    <section class="dialogue" id="dialogue" aria-live="polite">
+      <p id="speaker"></p>
+      <p id="line"></p>
+    </section>
+    <footer>
+      <button id="read-letter" type="button" hidden>편지 읽기 완료</button>
+      <a id="destination" hidden href="../tree.html">공동 트리 보기</a><a id="replay" hidden href="./index.html">이야기 다시 보기</a>
+    </footer>
+  </main>
+</body>
+</html>

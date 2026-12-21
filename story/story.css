@@ -1,0 +1,69 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: #161628; color: #f6edd9; font-family: "Malgun Gothic", sans-serif }
+.story { width: min(100%, 30rem); min-height: 100svh; margin: auto; padding: .75rem 1rem max(1rem, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: .65rem; background: #251f37 }
+nav, header, footer { display: flex; align-items: center; justify-content: space-between; gap: .5rem }
+nav { justify-content: flex-start }
+h1 { margin: 0; font-size: clamp(1rem, 4.3vw, 1.45rem); line-height: 1.4 }
+a, button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .45rem .75rem; border: 1px solid #e4d5b968; border-radius: .7rem; background: #362d4c; color: #f6edd9; font: inherit; text-decoration: none; white-space: nowrap }
+button:disabled { opacity: .45 }
+:focus-visible { outline: 2px solid #ffe3a7; outline-offset: 2px }
+[aria-current] { background: #425f52 }
+.stage { position: relative; overflow: hidden; isolation: isolate; height: clamp(18rem, 64svh, 36rem); background: #322644; border: 1px solid #e4d5b96b; border-radius: 1rem }
+.background { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center }
+.character { position: absolute; object-fit: contain; object-position: center bottom; bottom: -.25rem; height: 86%; width: 76%; left: 12%; filter: drop-shadow(0 .35rem .8rem #130d22aa) }
+.star { position: absolute; top: 14%; left: 50%; translate: -50% -50%; color: #ffe2a2; font-size: 2.75rem; text-shadow: 0 0 1rem #ffbb50; opacity: 0 }
+.stage[data-light="full"] .star { opacity: 1; animation: appear .7s ease-out }
+.stage[data-light="glow"]::after, .stage[data-light="full"]::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 53% 42%, #ffd97a55, transparent 60%); animation: appear .8s ease-out }
+@keyframes appear { from { opacity: 0 } to { opacity: 1 } }
+.dialogue { min-height: 7.7rem; padding: .75rem 1rem; border: 1px solid #9f8464; border-radius: .9rem; background: #f5ead4; color: #352c3a; line-height: 1.65; overflow-wrap: anywhere }
+.dialogue p { margin: 0 }
+#speaker { min-height: 1.65em; font-weight: 800; color: #285550 }
+footer { justify-content: flex-end }
+#next, #destination { background: #b6e6cb; color: #173c33; font-weight: 700 }
+@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important } }
+
+.story { gap: .65rem; background: linear-gradient(155deg, #302642, #161628 74%) }
+.stage { box-shadow: 0 .65rem 1.5rem #0e0b17a8 }
+.dialogue { position: relative; z-index: 2; margin: -2.5rem .45rem 0; box-shadow: 0 .4rem 1.15rem #130d2273 }
+nav a { min-height: 40px; padding-inline: .65rem; font-size: .85rem }
+@media (max-height: 640px) { .stage { height: 51svh; min-height: 14rem } }
+.movement { display: flex; gap: .6rem; justify-content: space-between }
+.movement button { flex: 1; min-height: 48px }
+.walking-stage .character { width: 35%; height: 48%; left: var(--walk-x, 18%); transform: translateX(-50%); bottom: 4%; transition: left .18s ease-out; z-index: 2 }
+#plaza-marker { position: absolute; right: 5%; bottom: 44%; padding: .25rem .55rem; border-radius: .5rem; background: #fff0c8; color: #4d344a; font-size: .85rem }
+@media (prefers-reduced-motion: reduce) { .walking-stage .character { transition: none } }
+.stage:not(.walking-stage) .character { width: 62%; height: 77%; left: -2%; }
+.stage:not(.walking-stage) .character[data-side="right"] { left: auto; right: -2%; }
+.black-stage { background: #100f18 }
+.black-stage .background, .black-stage .character, .black-stage .star { visibility: hidden }
+.black-stage::after { display: none }
+#story-title-card { position: absolute; z-index: 4; inset: 0; display: grid; place-items: center; padding: 1.2rem; color: #fff1d0; text-align: center; white-space: pre-line; line-height: 1.75; font-size: clamp(1.25rem, 5.5vw, 2rem); text-shadow: 0 2px 12px #09060f; }
+.letter-sheet { padding-block: 1.1rem; background: #fff2d8; border: 2px double #a78253 }
+footer { flex-wrap: wrap }
+.rabbit-actor { position: absolute; right: 3%; bottom: .9rem; width: 37%; height: 42%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 .25rem .55rem #160e24ad); }
+#speaker-arrow { position: absolute; z-index: 3; left: 29%; top: 18%; translate: -50% 0; width: 0; height: 0; border-left: .4rem solid transparent; border-right: .4rem solid transparent; border-top: .62rem solid #ffe7a9; filter: drop-shadow(0 1px 3px #352130); animation: speaker-float .8s ease-in-out infinite alternate; pointer-events: none }
+#speaker-arrow[data-actor="right"] { left: 71% }
+#speaker-arrow[data-actor="rabbit"] { left: 78.5%; top: 51% }
+@keyframes speaker-float { to { transform: translateY(4px) } }
+.stage[data-light="second"]::before { content: ""; position: absolute; z-index: 1; left: 54%; top: 42%; width: .65rem; height: .65rem; border-radius: 50%; background: #fff4cc; box-shadow: 0 0 12px 6px #ffe18ba0, 0 0 40px 16px #ffd9704f; animation: appear 1s ease-out; pointer-events: none }
+.scene-ornaments { display: none; position: absolute; inset: 0; pointer-events: none; }
+.stage[data-decorations="arriving"] .scene-ornaments, .stage[data-decorations="ready"] .scene-ornaments { display: block }
+.scene-ornaments img { position: absolute; width: .9rem; height: .9rem; object-fit: contain; }
+.scene-ornaments img:nth-child(1) { left: 43%; top: 48%; }
+.scene-ornaments img:nth-child(2) { left: 58%; top: 52%; }
+.scene-ornaments img:nth-child(3) { left: 51%; top: 56%; }
+.stage[data-decorations="arriving"] .scene-ornaments img { animation: ornament-hang .45s ease-out both; }
+.stage[data-decorations="arriving"] .scene-ornaments img:nth-child(2) { animation-delay: .15s }
+.stage[data-decorations="arriving"] .scene-ornaments img:nth-child(3) { animation-delay: .3s }
+@keyframes ornament-hang { from { opacity: 0; translate: 0 .65rem } to { opacity: 1; translate: 0 0 } }
+.story-controls { justify-content: flex-end }
+.story-controls a, .story-controls button { background: #231b37; min-height: 40px; font-size: .85rem }
+.walking-stage .character { transition: none }
+.walking-stage .rabbit-actor { left: 60%; right: auto; bottom: 4%; height: 26%; width: 27%; transform: translateX(-50%); }
+#read-letter { background: #b6e6cb; color: #173c33; font-weight: 700 }
+footer:has(> :not([hidden])) { min-height: 44px }
+#line { white-space: pre-line }
+
+.stage.letter-stage { height: clamp(8rem, 30svh, 15rem); }
+.letter-sheet { margin-top: -.75rem; }
