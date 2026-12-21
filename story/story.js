@@ -17,6 +17,43 @@ let deadline = 0;
 let timer;
 let finishFrame;
 let pausedAnimations = [];
+const imageCache = new Map();
+
+function hasRabbit(frame) {
+  return Boolean(frame.rabbit || ["토끼", "주민들", "슬룡이와 주민들"].includes(frame.speaker));
+}
+
+function framePortrait(frame) {
+  if (frame.illustration) return "";
+  if (frame.movement) return "slyong-box";
+  return frame.pose || portraits[frame.speaker] || (hasRabbit(frame) ? "slyong-cutout" : "");
+}
+
+function loadImage(name) {
+  const source = "./assets/" + name + ".png";
+  if (!imageCache.has(source)) {
+    const image = new Image();
+    const pending = new Promise((resolve, reject) => {
+      image.onload = async () => {
+        if (image.decode) await image.decode().catch(() => {});
+        resolve(image);
+      };
+      image.onerror = () => {
+        imageCache.delete(source);
+        reject(new Error("이미지를 불러오지 못했어요."));
+      };
+      image.src = source;
+    });
+    imageCache.set(source, pending);
+  }
+  return imageCache.get(source);
+}
+
+function prepareFrame(frame) {
+  const assets = [frame.background, framePortrait(frame)];
+  if (!frame.illustration && hasRabbit(frame)) assets.push("rabbit-comic");
+  return Promise.all(assets.filter(Boolean).map(loadImage));
+}
 
 get("skip").href = destination;
 get("destination").href = destination;
@@ -24,17 +61,23 @@ get("destination").textContent = "공동 트리 보기";
 get("replay").href = "./index.html";
 
 function animate(target, keyframes, duration) {
-  if (!reducedMotion.matches) return target.animate(keyframes, { duration, easing: "ease-in-out" });
+  if (reducedMotion.matches) return;
+  const animation = target.animate(keyframes, { duration, easing: "ease-in-out" });
+  if (paused) {
+    animation.pause();
+    pausedAnimations.push(animation);
+  }
+  return animation;
 }
 
 function schedule(duration, complete) {
   remaining = duration;
   finishFrame = complete;
   deadline = performance.now() + remaining;
-  timer = setTimeout(complete, remaining);
+  if (!paused) timer = setTimeout(complete, remaining);
 }
 
-function showFrame() {
+async function showFrame() {
   clearTimeout(timer);
   finishFrame = undefined;
   remaining = 0;
@@ -43,6 +86,21 @@ function showFrame() {
   });
 
   const frame = frames[position];
+  // Start nearby downloads early, but wait for this frame before changing its dialogue.
+  const ready = prepareFrame(frame);
+  frames.slice(position + 1, position + 5).forEach(next => prepareFrame(next).catch(() => {}));
+  try {
+    await ready;
+  } catch {
+    try {
+      await prepareFrame(frame);
+    } catch {
+      get("dialogue").hidden = false;
+      get("speaker").textContent = "";
+      get("line").textContent = "장면을 불러오지 못했어요. 연결을 확인하고 새로고침해 주세요.";
+      return;
+    }
+  }
   const moving = Boolean(frame.movement);
   const title = get("story-title-card");
   const titleVisible = frame.center || !frame.background;
@@ -71,8 +129,8 @@ function showFrame() {
   }
 
   const rabbitSpeaking = frame.speaker === "토끼";
-  const rabbitPresent = Boolean(frame.rabbit || rabbitSpeaking || ["주민들", "슬룡이와 주민들"].includes(frame.speaker));
-  const portrait = frame.illustration ? "" : moving ? "slyong-box" : frame.pose || portraits[frame.speaker] || (rabbitPresent ? "slyong-cutout" : "");
+  const rabbitPresent = hasRabbit(frame);
+  const portrait = framePortrait(frame);
   const character = get("character");
   character.hidden = !portrait;
   character.dataset.side = frame.speaker === "슬룡이" || rabbitPresent ? "left" : "right";
@@ -128,13 +186,15 @@ function showFrame() {
 
   if (!frame.letter && !frame.ending) {
     const readingTime = Math.max(1700, 850 + [...(frame.line || "")].length * 78);
-    schedule(frame.duration || readingTime, advance);
+    const illustrationTime = frame.illustration ? Math.max(5500, readingTime + 620) : readingTime;
+    schedule(frame.duration || illustrationTime, advance);
   }
 }
 
 function advance() {
   if (position + 1 >= frames.length) return;
   position += 1;
+  get("read-letter").hidden = true;
   showFrame();
 }
 
