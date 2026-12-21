@@ -67,3 +67,20 @@ footer:has(> :not([hidden])) { min-height: 44px }
 
 .stage.letter-stage { height: clamp(8rem, 30svh, 15rem); }
 .letter-sheet { margin-top: -.75rem; }
+
+/* Keep every line visible on narrow phones. */
+.story { gap: .75rem; }
+.stage { flex-shrink: 0; height: clamp(14rem, 49svh, 30rem); }
+.dialogue { margin: 0; min-height: 0; padding: 1rem; font-size: clamp(1rem, 4.6vw, 1.15rem); line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
+#speaker { min-height: 0; margin-bottom: .45rem; font-size: .9em; }
+#speaker:empty { display: none; }
+#line { white-space: pre-line; }
+#story-title-card { font-size: clamp(1.1rem, 5.6vw, 1.85rem); line-height: 1.5; padding: 1rem; word-break: keep-all; overflow-wrap: anywhere; align-content: safe center; overflow-y: auto; }
+.black-stage { height: clamp(18rem, 65svh, 36rem); }
+.stage.letter-stage { height: clamp(7rem, 25svh, 13rem); }
+.letter-sheet { margin: 0; }
+@media (max-height: 600px) {
+  .stage { height: 42svh; min-height: 10rem; }
+  .black-stage { height: max(18rem, 65svh); }
+  .stage.letter-stage { height: 22svh; min-height: 6rem; }
+}
