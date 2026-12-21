@@ -10,6 +10,21 @@
         "image":  "./assets/ornarments/%EB%88%88%EC%82%AC%EB%9E%8C(3).png"
     },
     {
+        "id":  "static-9c3b4515b830",
+        "name":  "눈사람(4)",
+        "image":  "./assets/ornarments/%EB%88%88%EC%82%AC%EB%9E%8C(4).png"
+    },
+    {
+        "id":  "static-bc3cefab8e12",
+        "name":  "눈사람(5)",
+        "image":  "./assets/ornarments/%EB%88%88%EC%82%AC%EB%9E%8C(5).png"
+    },
+    {
+        "id":  "static-5e75272d7358",
+        "name":  "눈사람(6)",
+        "image":  "./assets/ornarments/%EB%88%88%EC%82%AC%EB%9E%8C(6).png"
+    },
+    {
         "id":  "static-31ef7720b737",
         "name":  "눈사람",
         "image":  "./assets/ornarments/%EB%88%88%EC%82%AC%EB%9E%8C.png"
@@ -43,6 +58,11 @@
         "id":  "static-1fadd928e15b",
         "name":  "산타모자",
         "image":  "./assets/ornarments/%EC%82%B0%ED%83%80%EB%AA%A8%EC%9E%90.png"
+    },
+    {
+        "id":  "static-ec0ff6d31c7c",
+        "name":  "양말(2)",
+        "image":  "./assets/ornarments/%EC%96%91%EB%A7%90(2).png"
     },
     {
         "id":  "static-401257eb0308",
@@ -90,6 +110,11 @@
         "image":  "./assets/ornarments/%EC%A7%80%ED%8C%A1%EC%9D%B4(2).png"
     },
     {
+        "id":  "static-070e948bd903",
+        "name":  "지팡이(3)",
+        "image":  "./assets/ornarments/%EC%A7%80%ED%8C%A1%EC%9D%B4(3).png"
+    },
+    {
         "id":  "static-6d9c1a60d56e",
         "name":  "지팡이",
         "image":  "./assets/ornarments/%EC%A7%80%ED%8C%A1%EC%9D%B4.png"
@@ -98,6 +123,11 @@
         "id":  "static-f36a76bc3461",
         "name":  "코코아",
         "image":  "./assets/ornarments/%EC%BD%94%EC%BD%94%EC%95%84.png"
+    },
+    {
+        "id":  "static-e604b372ade3",
+        "name":  "쿠키(1)",
+        "image":  "./assets/ornarments/%EC%BF%A0%ED%82%A4(1).png"
     },
     {
         "id":  "static-c5e065260d05",
