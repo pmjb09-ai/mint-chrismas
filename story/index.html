@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>민트의 첫 번째 크리스마스</title>
-  <link rel="stylesheet" href="./story.css?v=readable-3">
-  <script src="./episode-4.js?v=readable-3" defer></script>
-  <script src="./story.js?v=sync-2" defer></script>
+  <link rel="stylesheet" href="./story.css?v=tree-view-1">
+  <script src="./episode-4.js?v=tree-view-1" defer></script>
+  <script src="./story.js?v=tree-view-1" defer></script>
 </head>
 <body>
-  <main class="story">
+  <main class="story" id="story-player">
     <header class="story-controls" aria-label="재생 조작">
       <button id="pause" type="button">일시정지</button>
       <a id="skip" href="../tree.html">건너뛰기</a>
@@ -35,5 +35,9 @@
       <a id="destination" hidden href="../tree.html">공동 트리 보기</a><a id="replay" hidden href="./index.html">이야기 다시 보기</a>
     </footer>
   </main>
+  <section id="tree-view" aria-label="공동 트리" hidden>
+    <nav class="tree-view-nav"><a href="./">이야기 다시 보기</a></nav>
+    <iframe id="tree-frame" title="민트의 공동 크리스마스 트리"></iframe>
+  </section>
 </body>
 </html>

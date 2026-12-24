@@ -136,16 +136,16 @@ window.christmasStory = {
         },
         {
           "speaker": "슬룡이",
-          "line": "얘들아, 준비됐어?",
+          "line": "우리가 할 수 있을까..?",
           "pose": "slyong-star-lift"
         },
         {
           "speaker": "주민들",
-          "line": "응!"
+          "line": "응! 우리 다 같이 여기까지 왔잖아."
         },
         {
           "speaker": "슬룡이",
-          "line": "우리 민트의 첫 번째 크리스마스를\n함께 밝혀 보자!",
+          "line": "제발.. 빛이 돌아오길",
           "pose": "slyong-star-lift"
         },
         {
@@ -184,7 +184,7 @@ window.christmasStory = {
         },
         {
           "speaker": "나레이션",
-          "line": "트리에 빛이 들어오는건 모두의\n염원이었다."
+          "line": "모두의 염원이 모여, 마침내\n민트 마을에 빛이 돌아왔다."
         },
         {
           "speaker": "슬룡이",
@@ -215,11 +215,11 @@ window.christmasStory = {
         },
         {
           "speaker": "슬룡이",
-          "line": "있잖아, 앞으로 우리가 함께할 날들\n중에\n언제나 좋은 일만 있지는 않았겠지만,"
+          "line": "있잖아, 앞으로 함께할 날들에도\n좋은 일만 있지는 않겠지만,"
         },
         {
           "speaker": "슬룡이",
-          "line": "우리는 서로에게 더 소중한 사람이\n될거야.",
+          "line": "우린 서로에게 더 소중한\n사람이 될 거야.",
           "pose": "slyong-hands"
         },
         {
@@ -342,7 +342,7 @@ window.christmasStory = {
           "background": null,
           "center": true,
           "ending": true,
-          "line": "우리가 함께한 67일,\n그리고 앞으로 함께할 수많은\n날들.\n\n민트의 첫 번째 크리스마스를\n함께해 주셔서 감사합니다.\n\nMERRY CHRISTMAS\n2026.12.25 — MINT"
+          "line": "우리가 함께한 67일,\n그리고 앞으로 함께할\n수많은 날들.\n\n민트의 첫 번째 크리스마스를\n함께해 주셔서 감사합니다.\n\nMERRY CHRISTMAS\n2026.12.25 — MINT"
         }
       ],
       "light": "full"

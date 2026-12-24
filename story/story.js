@@ -60,6 +60,22 @@ get("destination").href = destination;
 get("destination").textContent = "공동 트리 보기";
 get("replay").href = "./index.html";
 
+function openTree(event) {
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  clearTimeout(timer);
+  paused = true;
+  get("story-player").hidden = true;
+  get("tree-frame").src = destination;
+  const view = get("tree-view");
+  view.hidden = false;
+  view.querySelector("a").focus();
+  window.scrollTo(0, 0);
+}
+
+get("skip").addEventListener("click", openTree);
+get("destination").addEventListener("click", openTree);
+
 function animate(target, keyframes, duration) {
   if (reducedMotion.matches) return;
   const animation = target.animate(keyframes, { duration, easing: "ease-in-out" });

@@ -84,3 +84,7 @@ footer:has(> :not([hidden])) { min-height: 44px }
   .black-stage { height: max(18rem, 65svh); }
   .stage.letter-stage { height: 22svh; min-height: 6rem; }
 }
+
+#tree-view { display: flex; flex-direction: column; height: 100dvh; }
+.tree-view-nav { flex: 0 0 auto; padding: .5rem max(1rem, env(safe-area-inset-left)); background: #251f37; }
+#tree-frame { display: block; flex: 1 1 auto; min-height: 0; width: 100%; border: 0; }
