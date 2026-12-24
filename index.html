@@ -31,8 +31,25 @@
       <h1>민트의<br><em>크리스마스 트리</em></h1>
       <p class="intro">𝓜𝓮𝓻𝓻𝔂 𝓒𝓱𝓻𝓲𝓼𝓽𝓶𝓪𝓼</p>
       <div class="buttons"><a class="button primary" href="./ornaments.html">시작하기</a><a class="button secondary" href="./tree.html">트리 보러 가기</a></div>
+      <p><a class="button secondary" id="christmas-story" href="./story/" hidden>이야기 보기</a></p>
     </div>
   </main>
   <footer class="home-footer">MERRY CHRISTMAS FROM MINT</footer>
+  <script>
+(() => {
+  const opensAt = Date.parse("2026-12-25T00:00:00+09:00");
+  const link = document.getElementById("christmas-story");
+  let timer;
+  function update() {
+    clearTimeout(timer);
+    const remaining = opensAt - Date.now();
+    link.hidden = remaining > 0;
+    if (remaining > 0) timer = setTimeout(update, Math.min(remaining, 2147483647));
+  }
+  document.addEventListener("visibilitychange", update);
+  window.addEventListener("pageshow", update);
+  update();
+})();
+  </script>
 </body>
 </html>
